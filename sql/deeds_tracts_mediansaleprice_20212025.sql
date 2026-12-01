@@ -5,7 +5,7 @@ select
     med21.percentile_cont med21,
     med25.percentile_cont as med25,
     med25.percentile_cont - (med21.percentile_cont) as diff,
-	(med25.percentile_cont - (med21.percentile_cont))/(med21.percentile_cont*1.1273) * 100 as pct_diff,
+	((med25.percentile_cont - (med21.percentile_cont))/(med21.percentile_cont)) * 100 as pct_diff,
     shape as geom
 from
     rhi.census_tracts_2020 ct
