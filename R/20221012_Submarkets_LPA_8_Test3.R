@@ -32,9 +32,9 @@ library(tigris)
 options(scipen = 999)
 
 # Import data
-acs2024_raw <- read.csv("U:\\FY2027\\Planning\\HousingSubmarkets\\project_input\\acs5_2024_variables.csv", colClasses = c("GEOID"="character"))
+acs2024_raw <- read.csv("U:\\FY2027\\Planning\\HousingSubmarkets\\project_input\\s8\\acs5_2024_variables.csv", colClasses = c("GEOID"="character"))
 
-mediansaleprice_subsidizedhousing <- read.csv("U:\\FY2027\\Planning\\HousingSubmarkets\\project_input\\region_tracts_mediansaleprice_subsidizedhousingunits_20212025.csv", colClasses = c("geoid"="character", "med25"="numeric")) %>%
+mediansaleprice_subsidizedhousing <- read.csv("U:\\FY2027\\Planning\\HousingSubmarkets\\project_input\\s8\\region_tracts_mediansaleprice_subsidizedhousingunits_20212025.csv", colClasses = c("geoid"="character", "med25"="numeric")) %>%
   rename(subsidizedunits = Total.Subsidized.Units) %>%
   mutate(subsidizedunits = ifelse(is.na(subsidizedunits), 0, subsidizedunits)) %>%
   select(geoid, subsidizedunits, med25, pct_diff)
@@ -102,15 +102,15 @@ submarkets_table <- region_tracts %>%
 vect_shapefile <- vect(submarkets_table)
 writeVector(
   vect_shapefile,
-  file.path("U:\\FY2027\\Planning\\HousingSubmarkets\\project_input\\submarkets.shp"),
+  file.path("U:\\FY2027\\Planning\\HousingSubmarkets\\project_input\\s8\\submarkets.shp"),
   filetype = "ESRI Shapefile",
   overwrite = TRUE
 )
 
 # Write csv
-write.csv(final_table, "U:\\FY2027\\Planning\\HousingSubmarkets\\project_input\\lpa_results_submarkets.csv", row.names = FALSE)
+write.csv(final_table, "U:\\FY2027\\Planning\\HousingSubmarkets\\project_input\\s8\\lpa_results_submarkets.csv", row.names = FALSE)
 
-write.csv(tract_submarket_table, "U:\\FY2027\\Planning\\HousingSubmarkets\\project_input\\tracts_submarkets.csv", row.names = TRUE)
+write.csv(tract_submarket_table, "U:\\FY2027\\Planning\\HousingSubmarkets\\project_input\\s8\\tracts_submarkets.csv", row.names = TRUE)
 
 
 # Group by cluster and get median
@@ -119,7 +119,7 @@ submarket_medians <- aggregate(final_table, by = list(final_table$Class), FUN = 
   select(-GEOID)
 
 # Export cluster medians
-write.csv(submarket_medians, "U:\\FY2027\\Planning\\HousingSubmarkets\\project_input\\cluster_medians.csv")
+write.csv(submarket_medians, "U:\\FY2027\\Planning\\HousingSubmarkets\\project_input\\s8\\cluster_medians.csv")
 
 # compare_solutions(etest, statistics= c("AIC", "BIC"))
 
